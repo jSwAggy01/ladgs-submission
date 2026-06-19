@@ -1,0 +1,147 @@
+<mxfile host="Electron">
+  <diagram name="C4 Container - Standalone Web (polished)" id="esign-c4-web-polished">
+    <mxGraphModel dx="1414" dy="889" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" background="#FBFAF8" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;fontSize=24;fontStyle=1;fontColor=#23445d;" value="OneKit: E-Signatures" vertex="1">
+          <mxGeometry height="34" width="640" x="300" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;fontSize=12;fontStyle=2;fontColor=#6a6a6a;" value="C4 Container Diagram — Standalone Web build (React SPA + Supabase + Claude Vision)" vertex="1">
+          <mxGeometry height="22" width="720" x="260" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fillColor=none;strokeColor=#23445d;strokeWidth=2;verticalAlign=top;align=center;fontStyle=1;fontSize=13;fontColor=#23445d;spacingTop=8;" value="ONEKIT SYSTEM" vertex="1">
+          <mxGeometry height="600" width="910" x="240" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="spa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF1FC;strokeColor=#3D7EDB;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#3D7EDB;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;CLIENT&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#22508F;&#39;&gt;Browser SPA&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#777;font-style:italic;&#39;&gt;React + TypeScript + Vite&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;• Envelope CRUD&lt;br&gt;• Prepare-fields canvas (pdf.js)&lt;br&gt;• AI Detect trigger (10-page cap)&lt;br&gt;• Review &amp;amp; Send&lt;/span&gt;" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="aidetect" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5EF;strokeColor=#2E9E7B;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#2E9E7B;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;BACKEND&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#1F6E55;&#39;&gt;ai-detect-fields&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#777;font-style:italic;&#39;&gt;Deno edge function&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;• Auth via user JWT&lt;br&gt;• Claude Vision proxy (key server-side)&lt;br&gt;• Reads/writes per-page-hash cache&lt;br&gt;• Timeout + error guard&lt;/span&gt;" vertex="1">
+          <mxGeometry height="150" width="220" x="300" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="emailsend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5EF;strokeColor=#2E9E7B;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&quot;background-color: rgb(46, 158, 123); color: rgb(255, 255, 255); font-size: 9px; font-weight: bold; padding: 2px 7px; border-radius: 4px; letter-spacing: 1px;&quot;&gt;BACKEND&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 16px; font-weight: bold; color: rgb(31, 110, 85);&quot;&gt;email-send&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10px; color: rgb(119, 119, 119); font-style: italic;&quot;&gt;Deno edge function&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10px; color: rgb(51, 51, 51);&quot;&gt;• Transactional sender&lt;br&gt;• Gmail (OAuth)&lt;br&gt;• Logs to kit_emails&lt;/span&gt;" vertex="1">
+          <mxGeometry height="150" width="225" x="627" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sign" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5EF;strokeColor=#2E9E7B;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#2E9E7B;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;BACKEND&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#1F6E55;&#39;&gt;sign&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#777;font-style:italic;&#39;&gt;Deno edge function&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;• Token-auth recipient page (pdf.js)&lt;br&gt;• Inline bootstrapper — self-contained&lt;br&gt;• pdf-lib flattens signed PDF&lt;br&gt;• Fires completion mail&lt;/span&gt;" vertex="1">
+          <mxGeometry height="170" width="245" x="585" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#F1E9F7;strokeColor=#8E5FB0;strokeWidth=2;align=left;verticalAlign=top;spacing=10;boundedLbl=1;backgroundOutline=1;size=14;" value="&lt;span style=&#39;background-color:#8E5FB0;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;DATA&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#5E3B7A;&#39;&gt;Postgres&lt;/span&gt; &lt;span style=&#39;font-size:10px;color:#777;font-style:italic;&#39;&gt;(RLS)&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;color:#333;&#39;&gt;sign_envelopes · sign_documents&lt;br&gt;sign_fields · sign_recipients&lt;br&gt;sign_audit_log&lt;br&gt;ai_field_analysis_cache&lt;br&gt;kit_organizations / _members&lt;br&gt;kit_email_connections&lt;/span&gt;" vertex="1">
+          <mxGeometry height="205" width="215" x="905" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#F1E9F7;strokeColor=#8E5FB0;strokeWidth=2;align=left;verticalAlign=top;spacing=10;boundedLbl=1;backgroundOutline=1;size=14;" value="&lt;span style=&#39;background-color:#8E5FB0;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;DATA&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#5E3B7A;&#39;&gt;Storage&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;color:#333;&#39;&gt;sign-documents bucket (private)&lt;br&gt;{user_id}/{envelope_id}/&lt;br&gt;original.pdf · signed.pdf&lt;br&gt;&lt;span style=&#39;font-style:italic;color:#777;&#39;&gt;signed URLs minted server-side&lt;/span&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="160" width="215" x="909" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="sender" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEFE0;strokeColor=#E2832F;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#E2832F;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;ACTOR&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#B5651C;&#39;&gt;Sender&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;Founder / SMB. Prepares the document, places fields, and sends it for signature.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="150" width="180" x="40" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="claude" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F3F5;strokeColor=#7B828C;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#7B828C;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;EXTERNAL&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#4F555E;&#39;&gt;Claude Vision&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;Anthropic Messages API. Detects signature / date / name / text fields from a page image. Cached per page-hash to avoid re-billing.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="150" width="180" x="40" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="recipient" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEFE0;strokeColor=#E2832F;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#E2832F;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;ACTOR&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#B5651C;&#39;&gt;Recipient&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;External signer. Opens a tokenized link and signs in any browser — no account or install.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="115" width="260" x="520" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="gmail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F3F5;strokeColor=#7B828C;strokeWidth=2;align=left;verticalAlign=top;spacing=10;" value="&lt;span style=&#39;background-color:#7B828C;color:#ffffff;font-size:9px;font-weight:bold;padding:2px 7px;border-radius:4px;letter-spacing:1px;&#39;&gt;EXTERNAL&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:16px;font-weight:bold;color:#4F555E;&#39;&gt;Gmail API&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#333;&#39;&gt;OAuth send on the sender&#39;s behalf.&lt;br&gt;&lt;span style=&#39;font-style:italic;color:#777;&#39;&gt;Optional — see note.&lt;/span&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="115" width="195" x="900" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF6D8;strokeColor=#D6B656;align=left;verticalAlign=top;spacing=10;fontSize=10;size=16;" value="Gmail is &lt;b&gt;optional&lt;/b&gt;. With no Gmail connected, the recipient link is opened directly via &lt;b&gt;&quot;Copy signing link&quot;&lt;/b&gt; on the envelope detail page." vertex="1">
+          <mxGeometry height="120" width="200" x="300" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="key" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6B6B6;align=left;verticalAlign=top;spacing=10;fontStyle=1;fontSize=12;fontColor=#333333;" value="KEY" vertex="1">
+          <mxGeometry height="225" width="240" x="13" y="666" as="geometry" />
+        </mxCell>
+        <mxCell id="kp1" parent="1" style="rounded=1;fillColor=#3D7EDB;strokeColor=none;fontColor=#ffffff;fontSize=9;fontStyle=1;" value="CLIENT" vertex="1">
+          <mxGeometry height="18" width="66" x="29" y="708" as="geometry" />
+        </mxCell>
+        <mxCell id="kl1" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#333333;" value="Browser client (React SPA)" vertex="1">
+          <mxGeometry height="20" width="150" x="103" y="707" as="geometry" />
+        </mxCell>
+        <mxCell id="kp2" parent="1" style="rounded=1;fillColor=#2E9E7B;strokeColor=none;fontColor=#ffffff;fontSize=9;fontStyle=1;" value="BACKEND" vertex="1">
+          <mxGeometry height="18" width="66" x="29" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="kl2" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#333333;" value="Deno edge function" vertex="1">
+          <mxGeometry height="20" width="150" x="103" y="737" as="geometry" />
+        </mxCell>
+        <mxCell id="kp3" parent="1" style="rounded=1;fillColor=#8E5FB0;strokeColor=none;fontColor=#ffffff;fontSize=9;fontStyle=1;" value="DATA" vertex="1">
+          <mxGeometry height="18" width="66" x="29" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="kl3" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#333333;" value="Postgres / Storage" vertex="1">
+          <mxGeometry height="20" width="150" x="103" y="767" as="geometry" />
+        </mxCell>
+        <mxCell id="kp4" parent="1" style="rounded=1;fillColor=#7B828C;strokeColor=none;fontColor=#ffffff;fontSize=9;fontStyle=1;" value="EXTERNAL" vertex="1">
+          <mxGeometry height="18" width="66" x="29" y="798" as="geometry" />
+        </mxCell>
+        <mxCell id="kl4" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#333333;" value="Third-party service" vertex="1">
+          <mxGeometry height="20" width="150" x="103" y="797" as="geometry" />
+        </mxCell>
+        <mxCell id="kp5" parent="1" style="rounded=1;fillColor=#E2832F;strokeColor=none;fontColor=#ffffff;fontSize=9;fontStyle=1;" value="ACTOR" vertex="1">
+          <mxGeometry height="18" width="66" x="29" y="828" as="geometry" />
+        </mxCell>
+        <mxCell id="kl5" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#333333;" value="Person / actor" vertex="1">
+          <mxGeometry height="20" width="150" x="103" y="827" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="sender" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="spa" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="spa" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="aidetect" value="AI Detect: render page → PNG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="aidetect" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="claude" value="vision call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="aidetect" style="endArrow=block;html=1;fontSize=10;fontColor=#8E5FB0;strokeColor=#b794cf;strokeWidth=1.5;dashed=1;rounded=0;curved=1;" target="pg" value="cache per page-hash">
+          <mxGeometry relative="1" x="-0.39" y="21" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="605" y="414" />
+              <mxPoint x="702" y="382" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="spa" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;rounded=0;curved=1;" target="pg" value="Supabase REST · RLS">
+          <mxGeometry relative="1" x="-0.1294" y="-55" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="716" y="102" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="spa" style="endArrow=block;startArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="storage" value="PDF up / down">
+          <mxGeometry relative="1" x="-0.4571" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="spa" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="emailsend" value="send invite (transactional)">
+          <mxGeometry relative="1" x="0.028" y="14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="emailsend" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="gmail" value="OAuth send">
+          <mxGeometry relative="1" x="0.3241" y="-28" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="gmail" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;dashed=1;" target="recipient" value="delivers (optional)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="recipient" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="sign" value="GET /sign?token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="sign" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;exitX=0.808;exitY=0.001;exitDx=0;exitDy=0;exitPerimeter=0;" target="pg" value="save values · mark signed">
+          <mxGeometry relative="1" x="0.5237" y="-38" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="sign" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="storage" value="upload signed.pdf">
+          <mxGeometry relative="1" x="-0.0197" y="15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="sign" style="endArrow=block;html=1;fontSize=10;fontColor=#444444;strokeColor=#9aa0a6;strokeWidth=1.5;" target="emailsend" value="completion mail">
+          <mxGeometry relative="1" x="0.5378" y="6" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

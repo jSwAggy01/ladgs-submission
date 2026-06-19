@@ -1,0 +1,55 @@
+# Supabase local config for OneKit E-Signatures.
+# Lets `supabase start` boot the full local stack (Postgres, Auth, Storage,
+# Edge Functions, Inbucket mail catcher). If a newer Supabase CLI rejects any
+# key here, run `supabase init` to regenerate a version-correct file, then
+# re-apply the [functions.*] verify_jwt settings below.
+
+project_id = "onekit-esignatures"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+jwt_expiry = 3600
+enable_signup = true
+
+# Magic-link / OTP sign-in. Confirmations off so local signups are usable
+# immediately; the sign-in link is still captured by Inbucket.
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# Inbucket: local mail catcher. The signing-invite + magic-link emails land here.
+[inbucket]
+enabled = true
+port = 54324
+
+# Public/service-role-hit functions skip gateway JWT verification (they validate
+# inside). ai-detect-fields is called from the browser with the user's JWT.
+[functions.sign]
+verify_jwt = false
+
+[functions.email-send]
+verify_jwt = false
+
+[functions.email-oauth]
+verify_jwt = false
+
+[functions.ai-detect-fields]
+verify_jwt = true

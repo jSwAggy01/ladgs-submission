@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+supabase/functions/.env
+# Supabase CLI local artifacts
+supabase/.branches/
+supabase/.temp/
+*.log
+.DS_Store
